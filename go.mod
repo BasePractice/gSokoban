@@ -1,17 +1,18 @@
 module sokoban
 
 go 1.24.1
+
 require (
 	github.com/golang-migrate/migrate/v4 v4.18.2
 	github.com/google/uuid v1.6.0
 	github.com/gorilla/websocket v1.5.3
-	github.com/hajimehoshi/ebiten/v2 v2.8.7
+	github.com/hajimehoshi/ebiten/v2 v2.8.9
 	github.com/mattn/go-sqlite3 v1.14.25
 )
 
 require (
 	github.com/dustin/go-humanize v1.0.1 // indirect
-	github.com/ebitengine/gomobile v0.0.0-20240911145611-4856209ac325 // indirect
+	github.com/ebitengine/gomobile v0.0.0-20241016022004-957bd3215dd8 // indirect
 	github.com/ebitengine/hideconsole v1.0.0 // indirect
 	github.com/ebitengine/purego v0.8.0 // indirect
 	github.com/hashicorp/errwrap v1.1.0 // indirect
