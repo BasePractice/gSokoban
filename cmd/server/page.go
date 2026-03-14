@@ -57,7 +57,7 @@ func handlePage(page Page, data map[string]interface{}, w http.ResponseWriter) {
 }
 
 func handleRights(token token, page Page, w http.ResponseWriter) {
-	handlePage(page, map[string]interface{}{"token": token.text}, w)
+	handlePage(page, map[string]interface{}{"token": token.Text}, w)
 }
 
 func handleAccess(w http.ResponseWriter, r *http.Request) {

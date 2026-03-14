@@ -101,7 +101,7 @@ func (d *Loop) Draw(screen *ebiten.Image) {
 	for y, yv := range d.bord {
 		for x, xv := range yv {
 			c := getColor(xv)
-			vector.DrawFilledRect(screen, float32(x*size), float32(y*size),
+			vector.FillRect(screen, float32(x*size), float32(y*size),
 				float32(size), float32(size), c, true)
 		}
 	}

@@ -54,7 +54,9 @@ func (tokenManager *sqliteTokenManager) Token(token string) (*token, error) {
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
+	defer func(rows *sql.Rows) {
+		_ = rows.Close()
+	}(rows)
 	var username string
 	if rows.Next() {
 		err = rows.Scan(&username)
@@ -74,7 +76,9 @@ func (tokenManager *sqliteTokenManager) Access(username, password string) (*toke
 	if err != nil {
 		return nil, err
 	}
-	defer rows.Close()
+	defer func(rows *sql.Rows) {
+		_ = rows.Close()
+	}(rows)
 	bytes := sha3.Sum256([]byte(password))
 	sha := hex.EncodeToString(bytes[:])
 	if rows.Next() {

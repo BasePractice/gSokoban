@@ -22,7 +22,7 @@ func handleRoute(m TokenManager, w http.ResponseWriter, r *http.Request) {
 			http.Error(w, err.Error(), http.StatusUnauthorized)
 			return
 		}
-		http.SetCookie(w, &http.Cookie{Name: "access", Value: access.text})
+		http.SetCookie(w, &http.Cookie{Name: "access", Value: access.Text})
 		//handlePage(pages["/error"], map[string]interface{}{"error": errors.New("not_access")}, w)
 		http.Redirect(w, r, "/game", http.StatusFound)
 	} else {

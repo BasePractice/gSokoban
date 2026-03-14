@@ -27,7 +27,9 @@ func main() {
 		if err != nil {
 			log.Fatal(err)
 		}
-		defer ws.Close()
+		defer func(ws *websocket.Conn) {
+			_ = ws.Close()
+		}(ws)
 		cookie, err := r.Cookie("access")
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusUnauthorized)
@@ -45,7 +47,7 @@ func main() {
 				log.Println(err)
 				break
 			}
-			log.Printf("[%s]: %s", tok.username, message)
+			log.Printf("[%s]: %s", tok.Username, message)
 
 			if err := ws.WriteMessage(messageType, message); err != nil {
 				log.Println(err)

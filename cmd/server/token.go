@@ -5,10 +5,10 @@ type manager struct {
 }
 
 type token struct {
-	text     string `json:"token"`
-	username string `json:"username"`
+	Text     string `json:"token"`
+	Username string `json:"username"`
 }
 
 func newToken(text, username string) *token {
-	return &token{text: text, username: username}
+	return &token{Text: text, Username: username}
 }
